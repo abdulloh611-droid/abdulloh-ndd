@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPORTKIYIMLAR.UZ — Performance & Streetwear Athletics</title>
+    
+    <!-- Google Fonts: Space Grotesk (Display), Inter (UI), JetBrains Mono (Specs/Prices) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#09090B',
+                        slateDark: '#121216',
+                        cardDark: '#18181D',
+                        borderDark: '#272730',
+                        volt: '#CCFF00',
+                        voltHover: '#B8E600',
+                        electricOrange: '#FF4D00',
+                    },
+                    backgroundImage: {
+                        'tech-grid': "linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar & Kinetic Micro-Animations */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090B;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #272730;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #CCFF00;
+        }
+
+        .bg-grid-pattern {
+            background-size: 36px 36px;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 28s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        .product-card-img {
+            transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .group:hover .product-card-img {
+            transform: scale(1.07) rotate(-1.5deg);
+        }
+
+        .clip-slant {
+            clip-path: polygon(0 0, 100% 0, 96% 100%, 0% 100%);
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-zinc-100 font-sans antialiased selection:bg-volt selection:text-obsidian overflow-x-hidden">
+
+    <!-- TOP KINETIC MARQUEE BAR -->
+    <div class="bg-volt text-obsidian py-1.5 overflow-hidden border-b border-black/20 font-mono text-xs font-bold tracking-wider uppercase">
+        <div class="animate-marquee">
+            <span class="mx-6 flex items-center gap-2"><i class="ph-fill ph-lightning"></i> TOSHKENT BO'YLAB 500 000 SO'MDAN YUQORI XARIDLARGA BEPUL YETKAZIB BERISH</span>
+            <span class="mx-6 flex items-center gap-2"><i class="ph-fill ph-shield-check"></i> 100% ORIGINAL VA PREMIUM SPORT EKIPROVKASI</span>
+            <span class="mx-6 flex items-center gap-2"><i class="ph-fill ph-credit-card"></i> PAYME • CLICK • UZUM NASIYA (0% FOIZ)</span>
+            <span class="mx-6 flex items-center gap-2"><i class="ph-fill ph-arrows-clockwise"></i> 14 KUN ICHIDA O'LCHAM ALMASHTIRISH KAFOLATI</span>
+            <!-- Duplicate for seamless loop -->
+            <span class="mx-6 flex items-center gap-2"><i class="ph-fill ph-lightning"></i> TOSHKENT BO'YLAB 500 000 SO'MDAN YUQORI XARIDLARGA BEPUL YETKAZIB BERISH</span>
+            <span class="mx-6 flex items-center gap-2"><i class="ph-fill ph-shield-check"></i> 100% ORIGINAL VA PREMIUM SPORT EKIPROVKASI</span>
+            <span class="mx-6 flex items-center gap-2"><i class="ph-fill ph-credit-card"></i> PAYME • CLICK • UZUM NASIYA (0% FOIZ)</span>
+            <span class="mx-6 flex items-center gap-2"><i class="ph-fill ph-arrows-clockwise"></i> 14 KUN ICHIDA O'LCHAM ALMASHTIRISH KAFOLATI</span>
+        </div>
+    </div>
+
+    <!-- STICKY NAVIGATION HEADER -->
+    <header class="sticky top-0 z-40 bg-obsidian/85 backdrop-blur-xl border-b border-borderDark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between gap-4">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5 group shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-volt flex items-center justify-center text-obsidian font-display font-extrabold text-xl tracking-tighter transform group-hover:-rotate-6 transition-transform">
+                    SK
+                </div>
+                <div>
+                    <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white block leading-none">
+                        SPORTKIYIMLAR<span class="text-volt">.UZ</span>
+                    </span>
+                    <span class="font-mono text-[10px] text-zinc-400 tracking-widest uppercase">TASHKENT ATHLETICS LAB</span>
+                </div>
+            </a>
+
+            <!-- Desktop Search Bar -->
+            <div class="hidden md:flex flex-1 max-w-md relative">
+                <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-lg"></i>
+                <input 
+                    type="text" 
+                    id="searchInputDesktop"
+                    placeholder="Krossovka, xudi, kompresion kiyim qidirish..." 
+                    class="w-full bg-slateDark border border-borderDark focus:border-volt rounded-xl pl-10 pr-4 py-2 text-sm text-white placeholder-zinc-500 outline-none transition-colors"
+                >
+            </div>
+
+            <!-- Right Actions: Location Badge + Language + Cart Trigger -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slateDark border border-borderDark text-xs text-zinc-300">
+                    <i class="ph-fill ph-map-pin text-volt"></i>
+                    <span>Toshkent / O'zbekiston</span>
+                </div>
+
+                <!-- Developer API Status Pill -->
+                <button onclick="openDevHookModal()" title="Backend API Integratsiya Holati" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slateDark hover:bg-zinc-800 border border-borderDark text-xs font-mono text-zinc-400 hover:text-volt transition-colors">
+                    <span class="w-2 h-2 rounded-full bg-volt animate-pulse"></span>
+                    <span>API HOOK</span>
+                </button>
+
+                <!-- Cart Button -->
+                <button 
+                    onclick="toggleCartDrawer(true)" 
+                    class="relative flex items-center gap-2.5 bg-volt hover:bg-voltHover text-obsidian font-display font-bold px-4 py-2.5 rounded-xl transition-all active:scale-95 shadow-lg shadow-volt/10"
+                >
+                    <i class="ph-bold ph-shopping-bag text-lg"></i>
+                    <span class="text-sm hidden sm:inline">SAVAT</span>
+                    <span id="headerCartCount" class="bg-obsidian text-volt font-mono text-xs font-extrabold px-2 py-0.5 rounded-lg">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Search Bar -->
+        <div class="md:hidden px-4 pb-3">
+            <div class="relative">
+                <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400"></i>
+                <input 
+                    type="text" 
+                    id="searchInputMobile"
+                    placeholder="Mahsulot nomi yoki brend..." 
+                    class="w-full bg-slateDark border border-borderDark focus:border-volt rounded-xl pl-10 pr-4 py-2 text-sm text-white placeholder-zinc-500 outline-none"
+                >
+            </div>
+        </div>
+    </header>
+
+    <!-- KINETIC EDITORIAL HERO BANNER -->
+    <section class="relative overflow-hidden border-b border-borderDark bg-tech-grid bg-grid-pattern">
+        <!-- Ambient Glow -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-volt/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-1/4 w-72 h-72 bg-electricOrange/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cardDark border border-borderDark text-xs font-mono text-volt">
+                        <span class="w-2 h-2 rounded-full bg-volt"></span>
+                        <span>DROP 04 // QISH-BAHOR KOLLEKSIYASI</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[0.95] uppercase text-white">
+                        TEZLIK VA <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-volt via-lime-300 to-emerald-400">
+                            ENERGIYA
+                        </span> 
+                        UCHUN YARATILGAN.
+                    </h1>
+
+                    <p class="text-zinc-400 text-base sm:text-lg max-w-xl leading-relaxed">
+                        Professional yugurish krossovkalari, termoregulyatsiyali mashg'ulot kiyimlari va zamonaviy ko'cha sporti uslubi. Toshkent bo'ylab 2 soatda tezkor yetkazib berish.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a href="#catalog" class="inline-flex items-center gap-2 bg-volt hover:bg-voltHover text-obsidian font-display font-bold px-6 py-3.5 rounded-xl transition-all hover:translate-y-[-2px]">
+                            <span>KATALOGNI KO'RISH (16)</span>
+                            <i class="ph-bold ph-arrow-down-right text-lg"></i>
+                        </a>
+                        <button onclick="filterByCategory('Running')" class="inline-flex items-center gap-2 bg-cardDark hover:bg-zinc-800 border border-borderDark text-white font-semibold px-5 py-3.5 rounded-xl transition-colors">
+                            <i class="ph-fill ph-sneaker text-volt text-lg"></i>
+                            <span>Yugurish Krossovkalari</span>
+                        </button>
+                    </div>
+
+                    <!-- Trust Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-borderDark/80 max-w-lg">
+                        <div>
+                            <div class="font-mono font-extrabold text-xl sm:text-2xl text-white">2 SOAT</div>
+                            <div class="text-xs text-zinc-400">Toshkent Yandex Express</div>
+                        </div>
+                        <div>
+                            <div class="font-mono font-extrabold text-xl sm:text-2xl text-volt">100%</div>
+                            <div class="text-xs text-zinc-400">Sifat va Original Kafolat</div>
+                        </div>
+                        <div>
+                            <div class="font-mono font-extrabold text-xl sm:text-2xl text-white">12 VILOYAT</div>
+                            <div class="text-xs text-zinc-400">BTS / Fargo Pochta</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured Drop Spotlight Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-cardDark border border-borderDark rounded-3xl p-5 sm:p-6 shadow-2xl overflow-hidden group">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-lg bg-electricOrange/15 text-electricOrange font-mono text-xs font-bold uppercase">
+                                HIT SOTUV // #01
+                            </span>
+                            <span class="font-mono text-xs text-zinc-400">SKU: SK-VPR-90</span>
+                        </div>
+                        
+                        <div class="relative h-64 sm:h-72 rounded-2xl overflow-hidden bg-slateDark border border-borderDark/60 mb-5 flex items-center justify-center" id="heroShowcaseVisual">
+                            <!-- Rendered by JS Studio Generator -->
+                        </div>
+
+                        <div class="flex items-end justify-between gap-4">
+                            <div>
+                                <p class="text-xs font-mono text-volt uppercase mb-1">CARBON PLATE RUNNING</p>
+                                <h3 class="font-display font-bold text-xl text-white">AeroVolt Carbon Pro X1</h3>
+                                <p class="font-mono font-extrabold text-lg text-zinc-200 mt-1">1 290 000 so'm</p>
+                            </div>
+                            <button 
+                                onclick="quickAddById(1)"
+                                class="bg-volt hover:bg-voltHover text-obsidian font-display font-bold px-4 py-3 rounded-xl flex items-center gap-2 transition-transform active:scale-95 shrink-0"
+                            >
+                                <i class="ph-bold ph-plus"></i>
+                                <span>Savatga</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CATALOG SECTION -->
+    <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <!-- Filter & Sort Control Bar -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
+            <!-- Category Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-2 lg:pb-0 no-scrollbar" id="categoryTabs">
+                <button data-cat="All" class="cat-btn active px-4 py-2.5 rounded-xl font-display font-bold text-sm bg-volt text-obsidian transition-all shrink-0">
+                    Barchasi (16)
+                </button>
+                <button data-cat="Running" class="cat-btn px-4 py-2.5 rounded-xl font-display font-semibold text-sm bg-cardDark text-zinc-300 hover:text-white border border-borderDark transition-all shrink-0">
+                    🏃‍♂️ Yugurish (Running)
+                </button>
+                <button data-cat="Training" class="cat-btn px-4 py-2.5 rounded-xl font-display font-semibold text-sm bg-cardDark text-zinc-300 hover:text-white border border-borderDark transition-all shrink-0">
+                    🏋️‍♂️ Mashg'ulot (Training)
+                </button>
+                <button data-cat="Streetwear" class="cat-btn px-4 py-2.5 rounded-xl font-display font-semibold text-sm bg-cardDark text-zinc-300 hover:text-white border border-borderDark transition-all shrink-0">
+                    ⚡ Kundalik (Streetwear)
+                </button>
+                <button data-cat="Accessories" class="cat-btn px-4 py-2.5 rounded-xl font-display font-semibold text-sm bg-cardDark text-zinc-300 hover:text-white border border-borderDark transition-all shrink-0">
+                    🎒 Aksessuarlar
+                </button>
+            </div>
+
+            <!-- Sort & Result Count -->
+            <div class="flex items-center justify-between sm:justify-end gap-3">
+                <span id="resultsCount" class="font-mono text-xs text-zinc-400">16 ta mahsulot</span>
+                <select id="sortSelect" class="bg-cardDark border border-borderDark text-zinc-200 text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-volt font-medium">
+                    <option value="featured">Saralash: Mashhur</option>
+                    <option value="price-asc">Narx: Arzondan qimmatga</option>
+                    <option value="price-desc">Narx: Qimmatdan arzonga</option>
+                    <option value="newest">Yangi kolleksiya</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- 16-ITEM INTERACTIVE PRODUCT GRID -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Dynamically populated by JavaScript -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="emptyState" class="hidden text-center py-20 bg-cardDark/50 border border-borderDark rounded-3xl">
+            <i class="ph ph-magnifying-glass text-5xl text-zinc-600 mb-3"></i>
+            <h3 class="font-display font-bold text-xl text-white">Hech narsa topilmadi</h3>
+            <p class="text-zinc-400 text-sm mt-1 mb-5">Boshqa kalit so'z bilan qidirib ko'ring yoki filtrlarni tozalang.</p>
+            <button onclick="resetFilters()" class="bg-volt text-obsidian font-display font-bold px-5 py-2.5 rounded-xl text-sm">
+                Barcha mahsulotlarni ko'rsatish
+            </button>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-borderDark bg-slateDark mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="md:col-span-2 space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-volt flex items-center justify-center text-obsidian font-display font-extrabold">SK</div>
+                        <span class="font-display font-extrabold text-lg text-white">SPORTKIYIMLAR<span class="text-volt">.UZ</span></span>
+                    </div>
+                    <p class="text-zinc-400 text-sm max-w-md">
+                        O'zbekistonning zamonaviy sport kiyimlari va krossovkalar onlayn do'koni. Har bir harakatda maksimal qulaylik va yuqori texnologik matolar.
+                    </p>
+                    <div class="flex items-center gap-3 pt-2 font-mono text-xs text-zinc-400">
+                        <span class="px-2.5 py-1 rounded bg-cardDark border border-borderDark">Payme</span>
+                        <span class="px-2.5 py-1 rounded bg-cardDark border border-borderDark">Click</span>
+                        <span class="px-2.5 py-1 rounded bg-cardDark border border-borderDark">Uzum Nasiya</span>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-3">Kategoriyalar</h4>
+                    <ul class="space-y-2 text-sm text-zinc-400">
+                        <li><button onclick="filterByCategory('Running')" class="hover:text-volt">Yugurish Krossovkalari</button></li>
+                        <li><button onclick="filterByCategory('Training')" class="hover:text-volt">Fitnes & Zal Kiyimlari</button></li>
+                        <li><button onclick="filterByCategory('Streetwear')" class="hover:text-volt">Sport Streetwear</button></li>
+                        <li><button onclick="filterByCategory('Accessories')" class="hover:text-volt">Sumka va Aksessuarlar</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-3">Aloqa & Manzil</h4>
+                    <ul class="space-y-2 text-sm text-zinc-400 font-mono">
+                        <li><i class="ph ph-phone text-volt mr-1.5"></i> +998 (71) 200-88-99</li>
+                        <li><i class="ph ph-telegram-logo text-volt mr-1.5"></i> @sportkiyimlar_uz</li>
+                        <li><i class="ph ph-map-pin text-volt mr-1.5"></i> Toshkent, Amir Temur shoh ko'chasi, 42</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-borderDark mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-zinc-500">
+                <p>© 2026 Sportkiyimlar.uz. Barcha huquqlar himoyalangan.</p>
+                <p class="font-mono">Frontend Ready • Backend Hook: <code class="text-volt">window.onSportkiyimlarOrderSubmit</code></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE-OVER SHOPPING CART DRAWER ('SAVAT')                             -->
+    <!-- ===================================================================== -->
+    <div id="cartBackdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden transition-opacity opacity-0"></div>
+    
+    <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full sm:w-[440px] bg-slateDark border-l border-borderDark z-50 transform translate-x-full transition-transform duration-300 ease-out flex flex-col shadow-2xl">
+        <!-- Drawer Header -->
+        <div class="p-5 border-b border-borderDark flex items-center justify-between bg-obsidian">
+            <div class="flex items-center gap-2.5">
+                <i class="ph-fill ph-shopping-bag text-volt text-xl"></i>
+                <h2 class="font-display font-bold text-lg text-white">SAVATCHA</h2>
+                <span id="drawerCartCount" class="font-mono text-xs bg-cardDark border border-borderDark text-volt px-2 py-0.5 rounded-md">0</span>
+            </div>
+            <button onclick="toggleCartDrawer(false)" class="w-9 h-9 rounded-xl bg-cardDark hover:bg-zinc-800 flex items-center justify-center text-zinc-400 hover:text-white transition-colors">
+                <i class="ph-bold ph-x text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Free Delivery Progress Bar (Toshkent 500,000 so'm) -->
+        <div class="px-5 py-3.5 bg-cardDark/80 border-b border-borderDark">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+                <span id="shippingProgressText" class="text-zinc-300 font-medium">Bepul yetkazib berishgacha: <strong class="text-volt font-mono">500 000 so'm</strong></span>
+                <span id="shippingProgressPct" class="font-mono text-volt font-bold">0%</span>
+            </div>
+            <div class="w-full h-2 bg-obsidian rounded-full overflow-hidden border border-borderDark">
+                <div id="shippingProgressBar" class="h-full bg-gradient-to-r from-volt to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Cart Items Container -->
+        <div id="cartItemsList" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- Populated dynamically -->
+        </div>
+
+        <!-- Cart Footer / Checkout Trigger -->
+        <div id="cartFooter" class="p-5 border-t border-borderDark bg-obsidian space-y-4">
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-zinc-400">
+                    <span>Mahsulotlar:</span>
+                    <span id="cartSubtotal" class="font-mono text-zinc-200">0 so'm</span>
+                </div>
+                <div class="flex justify-between text-zinc-400">
+                    <span>Yetkazib berish (Toshkent):</span>
+                    <span id="cartShippingFee" class="font-mono text-volt">Bepul</span>
+                </div>
+                <div class="flex justify-between text-base font-bold text-white pt-2 border-t border-borderDark">
+                    <span>Jami to'lov:</span>
+                    <span id="cartTotal" class="font-mono text-lg text-volt">0 so'm</span>
+                </div>
+            </div>
+
+            <button 
+                onclick="openCheckoutModal()" 
+                id="proceedCheckoutBtn"
+                class="w-full bg-volt hover:bg-voltHover disabled:opacity-40 disabled:pointer-events-none text-obsidian font-display font-extrabold py-3.5 rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg shadow-volt/15"
+            >
+                <span>BUYURTMANI RASMIYLASHTIRISH</span>
+                <i class="ph-bold ph-arrow-right"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- QUICK VIEW PRODUCT MODAL                                              -->
+    <!-- ===================================================================== -->
+    <div id="quickViewModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="bg-cardDark border border-borderDark rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl relative animate-fadeIn">
+            <button onclick="closeQuickView()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-xl bg-obsidian/80 hover:bg-volt hover:text-obsidian text-white flex items-center justify-center transition-colors border border-borderDark">
+                <i class="ph-bold ph-x text-lg"></i>
+            </button>
+            <div id="quickViewContent" class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- CHECKOUT & ORDER CONFIRMATION MODULE ('BUYURTMANI RASMIYLASHTIRISH')   -->
+    <!-- ===================================================================== -->
+    <div id="checkoutModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-slateDark border border-borderDark rounded-3xl max-w-4xl w-full my-8 overflow-hidden shadow-2xl">
+            
+            <!-- Modal Top Bar -->
+            <div class="px-6 py-4 bg-obsidian border-b border-borderDark flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-lg bg-volt text-obsidian font-display font-extrabold flex items-center justify-center text-sm">SK</span>
+                    <div>
+                        <h3 class="font-display font-bold text-white text-lg leading-none" id="checkoutModalTitle">Buyurtmani rasmiylashtirish</h3>
+                        <span class="font-mono text-[11px] text-zinc-400">Tezkor rasmiylashtirish • Ro'yxatdan o'tish shart emas</span>
+                    </div>
+                </div>
+                <button onclick="closeCheckoutModal()" class="w-9 h-9 rounded-xl bg-cardDark hover:bg-zinc-800 text-zinc-400 hover:text-white flex items-center justify-center">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+
+            <!-- STEP 1: CHECKOUT FORM -->
+            <div id="checkoutFormStep" class="grid grid-cols-1 lg:grid-cols-12">
+                <form id="orderForm" onsubmit="handleOrderSubmit(event)" class="lg:col-span-7 p-6 space-y-4 border-b lg:border-b-0 lg:border-r border-borderDark">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-mono uppercase text-zinc-400 mb-1.5">Ism va familiya *</label>
+                            <input type="text" id="custName" required placeholder="Masalan: Jasur Karimov" class="w-full bg-obsidian border border-borderDark focus:border-volt rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-mono uppercase text-zinc-400 mb-1.5">Telefon raqami *</label>
+                            <input type="tel" id="custPhone" required value="+998 " placeholder="+998 90 123 45 67" maxlength="17" class="w-full bg-obsidian border border-borderDark focus:border-volt rounded-xl px-3.5 py-2.5 text-sm font-mono text-white outline-none">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-mono uppercase text-zinc-400 mb-1.5">Shahar / Viloyat *</label>
+                            <select id="custRegion" onchange="updateCheckoutTotals()" class="w-full bg-obsidian border border-borderDark focus:border-volt rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                                <option value="Toshkent shahri">Toshkent shahri (2 soatda)</option>
+                                <option value="Toshkent viloyati">Toshkent viloyati</option>
+                                <option value="Samarqand">Samarqand</option>
+                                <option value="Buxoro">Buxoro</option>
+                                <option value="Farg'ona">Farg'ona</option>
+                                <option value="Andijon">Andijon</option>
+                                <option value="Namangan">Namangan</option>
+                                <option value="Xorazm">Xorazm</option>
+                                <option value="Qashqadaryo">Qashqadaryo</option>
+                                <option value="Surxondaryo">Surxondaryo</option>
+                                <option value="Navoiy">Navoiy</option>
+                                <option value="Jizzax">Jizzax</option>
+                                <option value="Sirdaryo">Sirdaryo</option>
+                                <option value="Qoraqalpog'iston">Qoraqalpog'iston</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-mono uppercase text-zinc-400 mb-1.5">Tuman / Mo'ljal *</label>
+                            <input type="text" id="custAddress" required placeholder="Chilonzor 9-kvartal, 14-uy" class="w-full bg-obsidian border border-borderDark focus:border-volt rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Payment Method Cards -->
+                    <div>
+                        <label class="block text-xs font-mono uppercase text-zinc-400 mb-2">To'lov turini tanlang *</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="paymentMethod" value="Payme" checked class="peer sr-only">
+                                <div class="p-3 rounded-xl bg-obsidian border border-borderDark peer-checked:border-volt peer-checked:bg-volt/10 text-center transition-all">
+                                    <div class="font-display font-bold text-sm text-cyan-400">Payme</div>
+                                    <div class="text-[10px] text-zinc-400 mt-0.5">Onlayn karta</div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="paymentMethod" value="Click" class="peer sr-only">
+                                <div class="p-3 rounded-xl bg-obsidian border border-borderDark peer-checked:border-volt peer-checked:bg-volt/10 text-center transition-all">
+                                    <div class="font-display font-bold text-sm text-blue-400">CLICK</div>
+                                    <div class="text-[10px] text-zinc-400 mt-0.5">Click Up</div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="paymentMethod" value="Uzum Nasiya" class="peer sr-only">
+                                <div class="p-3 rounded-xl bg-obsidian border border-borderDark peer-checked:border-volt peer-checked:bg-volt/10 text-center transition-all">
+                                    <div class="font-display font-bold text-sm text-purple-400">Uzum Nasiya</div>
+                                    <div class="text-[10px] text-zinc-400 mt-0.5">Bo'lib to'lash</div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="paymentMethod" value="Naqd pul (Qabul qilganda)" class="peer sr-only">
+                                <div class="p-3 rounded-xl bg-obsidian border border-borderDark peer-checked:border-volt peer-checked:bg-volt/10 text-center transition-all">
+                                    <div class="font-display font-bold text-sm text-volt">Naqd / Terminal</div>
+                                    <div class="text-[10px] text-zinc-400 mt-0.5">Kuryerga</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-mono uppercase text-zinc-400 mb-1.5">Qo'shimcha izoh (ixtiyoriy)</label>
+                        <input type="text" id="custNote" placeholder="Kuryer kelishidan 15 daqiqa oldin qo'ng'iroq qilsin..." class="w-full bg-obsidian border border-borderDark focus:border-volt rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                    </div>
+
+                    <div id="formErrorMsg" class="hidden text-xs font-mono text-electricOrange bg-electricOrange/10 border border-electricOrange/30 rounded-xl p-3"></div>
+
+                    <button type="submit" class="w-full bg-volt hover:bg-voltHover text-obsidian font-display font-extrabold py-3.5 rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg shadow-volt/15">
+                        <i class="ph-bold ph-check-circle text-lg"></i>
+                        <span>BUYURTMANI TASDIQLASH</span>
+                    </button>
+                </form>
+
+                <!-- Order Summary Sidebar -->
+                <div class="lg:col-span-5 p-6 bg-cardDark/50 flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-display font-bold text-sm uppercase tracking-wider text-zinc-300 mb-3">Buyurtma tarkibi</h4>
+                        <div id="checkoutSummaryItems" class="space-y-2.5 max-h-60 overflow-y-auto pr-1">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-borderDark space-y-2 text-sm">
+                        <div class="flex justify-between text-zinc-400">
+                            <span>Mahsulotlar qiymati:</span>
+                            <span id="chkSubtotal" class="font-mono text-white">0 so'm</span>
+                        </div>
+                        <div class="flex justify-between text-zinc-400">
+                            <span>Yetkazib berish:</span>
+                            <span id="chkDelivery" class="font-mono text-volt">0 so'm</span>
+                        </div>
+                        <div class="flex justify-between text-base font-bold text-white pt-2 border-t border-borderDark">
+                            <span>Jami to'lov:</span>
+                            <span id="chkTotal" class="font-mono text-xl text-volt">0 so'm</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2: INTERACTIVE ORDER CONFIRMATION RECEIPT + BACKEND JSON PAYLOAD -->
+            <div id="orderConfirmationStep" class="hidden p-6 sm:p-8 space-y-6">
+                <div class="text-center max-w-lg mx-auto space-y-2">
+                    <div class="w-16 h-16 rounded-2xl bg-volt/15 border border-volt text-volt flex items-center justify-center mx-auto text-3xl mb-3">
+                        <i class="ph-bold ph-check"></i>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-volt text-obsidian font-mono text-xs font-extrabold">BUYURTMA QABUL QILINDI</span>
+                    <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white">Rahmat, <span id="confCustName" class="text-volt">Mijoz</span>!</h3>
+                    <p class="text-sm text-zinc-400">
+                        Buyurtma raqamingiz: <strong id="confOrderId" class="font-mono text-white">#SK-0000</strong>. Operatorimiz tez orada <span id="confPhone" class="font-mono text-zinc-200"></span> raqamiga bog'lanadi.
+                    </p>
+                </div>
+
+                <!-- Receipt Card & JSON Payload Inspector -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Customer Receipt -->
+                    <div class="bg-obsidian border border-borderDark rounded-2xl p-5 space-y-3">
+                        <div class="flex items-center justify-between border-b border-borderDark pb-3">
+                            <span class="font-mono text-xs text-zinc-400">ELEKTRON CHEK</span>
+                            <span id="confTimestamp" class="font-mono text-xs text-zinc-400"></span>
+                        </div>
+                        <div class="space-y-1.5 text-sm">
+                            <div class="flex justify-between"><span class="text-zinc-400">Manzil:</span><span id="confFullAddress" class="text-white text-right font-medium"></span></div>
+                            <div class="flex justify-between"><span class="text-zinc-400">To'lov turi:</span><span id="confPayment" class="text-volt font-mono font-bold"></span></div>
+                            <div class="flex justify-between"><span class="text-zinc-400">Taxminiy yetkazish:</span><span id="confEta" class="text-white font-medium"></span></div>
+                        </div>
+                        <div id="confItemsList" class="border-t border-borderDark pt-3 space-y-1.5 text-xs font-mono text-zinc-300"></div>
+                        <div class="border-t border-borderDark pt-3 flex justify-between items-center">
+                            <span class="font-display font-bold text-white">JAMI TO'LOV:</span>
+                            <span id="confGrandTotal" class="font-mono font-extrabold text-lg text-volt"></span>
+                        </div>
+                    </div>
+
+                    <!-- Backend Developer JSON Payload Hook Preview -->
+                    <div class="bg-obsidian border border-borderDark rounded-2xl p-5 flex flex-col">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-mono text-xs text-volt flex items-center gap-1.5">
+                                <i class="ph-bold ph-code"></i> BACKEND API PAYLOAD (JSON)
+                            </span>
+                            <button onclick="copyOrderJson()" class="text-xs font-mono bg-cardDark hover:bg-zinc-800 border border-borderDark text-zinc-300 px-2.5 py-1 rounded-lg flex items-center gap-1">
+                                <i class="ph ph-copy"></i> <span id="copyJsonText">Nusxalash</span>
+                            </button>
+                        </div>
+                        <p class="text-[11px] text-zinc-400 mb-2">Ushbu obyekt avtomatik tarzda <code class="text-volt">window.onSportkiyimlarOrderSubmit(payload)</code> funksiyasiga uzatildi:</p>
+                        <pre id="confJsonPayload" class="flex-1 bg-slateDark border border-borderDark rounded-xl p-3 font-mono text-[11px] text-emerald-300 overflow-x-auto max-h-56"></pre>
+                    </div>
+                </div>
+
+                <div class="flex justify-center pt-2">
+                    <button onclick="finishAndResetAfterOrder()" class="bg-volt hover:bg-voltHover text-obsidian font-display font-extrabold px-8 py-3.5 rounded-xl transition-transform active:scale-95">
+                        XARIDNI DAVOM ETTIRISH
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DEVELOPER API INTEGRATION GUIDE MODAL -->
+    <div id="devHookModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="bg-cardDark border border-borderDark rounded-3xl max-w-xl w-full p-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-lg text-white flex items-center gap-2">
+                    <i class="ph-fill ph-plugs-connected text-volt"></i> Backend Ulash Qo'llanmasi
+                </h3>
+                <button onclick="closeDevHookModal()" class="text-zinc-400 hover:text-white"><i class="ph-bold ph-x text-lg"></i></button>
+            </div>
+            <p class="text-sm text-zinc-300">
+                Ushbu storefront barcha buyurtmalarni tayyor JSON formatida yig'adi. O'z backend API (Node.js, Python/FastAPI, Laravel, Telegram Bot) manzilingizni ulash uchun kodning pastki qismidagi <code class="text-volt">window.onSportkiyimlarOrderSubmit</code> funksiyasini tahrirlang:
+            </p>
+            <pre class="bg-obsidian border border-borderDark rounded-xl p-4 font-mono text-xs text-lime-300 overflow-x-auto">window.onSportkiyimlarOrderSubmit = async (orderPayload) => {
+  const res = await fetch('https://api.sportkiyimlar.uz/v1/orders', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(orderPayload)
+  });
+  return await res.json();
+};</pre>
+            <div class="flex justify-end">
+                <button onclick="closeDevHookModal()" class="bg-volt text-obsidian font-display font-bold px-5 py-2 rounded-xl text-sm">Tushunarli</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT ENGINE: 16 STUDIO ITEMS, CART STATE, CHECKOUT & API HOOK   -->
+    <!-- ===================================================================== -->
+    <script>
+        /**
+         * 1. BESPOKE STUDIO-GRADE SVG VISUAL GENERATOR
+         * Generates crisp, high-contrast editorial sports product artwork for all 16 inventory items
+         * with dynamic colorway switching so every single product card looks like a Nike/Adidas lookbook.
+         */
+        function generateProductVisualSVG(item, activeColorHex = null) {
+            const accent = activeColorHex || item.colors[0].hex;
+            const secondary = '#272730';
+            const glow = accent + '33';
+
+            const templates = {
+                sneaker: `
+                    <svg viewBox="0 0 320 220" class="w-full h-full product-card-img" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="g-${item.id}" cx="50%" cy="50%" r="55%">
+                                <stop offset="0%" stop-color="${accent}" stop-opacity="0.24"/>
+                                <stop offset="100%" stop-color="#121216" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+                        <rect width="320" height="220" fill="url(#g-${item.id})"/>
+                        <text x="16" y="34" fill="#ffffff" fill-opacity="0.06" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="38">${item.brand.toUpperCase()}</text>
+                        <!-- Shadow -->
+                        <ellipse cx="162" cy="176" rx="108" ry="12" fill="#000000" fill-opacity="0.65"/>
+                        <!-- Midsole Sculpted -->
+                        <path d="M52 152 C75 168, 175 172, 268 158 C276 156, 278 145, 266 142 L62 138 C50 139, 46 147, 52 152 Z" fill="#F4F4F5"/>
+                        <path d="M135 156 L245 152 L240 161 L130 164 Z" fill="${accent}"/>
+                        <!-- Upper Chassis -->
+                        <path d="M64 139 C68 112, 92 94, 128 96 L154 74 C164 68, 178 74, 184 88 C206 106, 238 122, 266 142 L64 139 Z" fill="#1E1E24" stroke="#3F3F46" stroke-width="2"/>
+                        <!-- Dynamic Speed Vector -->
+                        <path d="M92 126 L186 104 L232 134 L168 122 L92 126 Z" fill="${accent}"/>
+                        <!-- Laces -->
+                        <line x1="158" y1="86" x2="174" y2="82" stroke="${accent}" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="168" y1="96" x2="184" y2="92" stroke="${accent}" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="178" y1="106" x2="194" y2="102" stroke="${accent}" stroke-width="3" stroke-linecap="round"/>
+                    </svg>`,
+                hoodie: `
+                    <svg viewBox="0 0 320 220" class="w-full h-full product-card-img" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="g-${item.id}" cx="50%" cy="45%" r="55%">
+                                <stop offset="0%" stop-color="${accent}" stop-opacity="0.22"/>
+                                <stop offset="100%" stop-color="#121216" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+                        <rect width="320" height="220" fill="url(#g-${item.id})"/>
+                        <text x="20" y="195" fill="#ffffff" fill-opacity="0.05" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="34">TECH FLEECE</text>
+                        <!-- Hoodie Silhouette -->
+                        <path d="M128 36 C140 24, 180 24, 192 36 L204 54 L252 84 L236 154 L212 148 L212 184 L108 184 L108 148 L84 154 L68 84 L116 54 Z" fill="#1C1C22" stroke="#3F3F46" stroke-width="2"/>
+                        <!-- Hood Collar -->
+                        <path d="M126 44 C144 64, 176 64, 194 44 C182 32, 138 32, 126 44 Z" fill="#121216" stroke="${accent}" stroke-width="2"/>
+                        <!-- Chest Accent Stripe -->
+                        <path d="M108 98 L212 98 L212 110 L108 110 Z" fill="${accent}"/>
+                        <rect x="122" y="84" width="26" height="8" rx="2" fill="#FFFFFF"/>
+                        <!-- Kangaroo Pocket -->
+                        <path d="M128 142 L192 142 L198 174 L122 174 Z" fill="#141418" stroke="#2E2E38" stroke-width="1.5"/>
+                    </svg>`,
+                tee: `
+                    <svg viewBox="0 0 320 220" class="w-full h-full product-card-img" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="g-${item.id}" cx="50%" cy="50%" r="55%">
+                                <stop offset="0%" stop-color="${accent}" stop-opacity="0.22"/>
+                                <stop offset="100%" stop-color="#121216" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+                        <rect width="320" height="220" fill="url(#g-${item.id})"/>
+                        <!-- Athletic Compression Tee -->
+                        <path d="M122 42 L198 42 L254 76 L236 112 L208 98 L208 182 L112 182 L112 98 L84 112 L66 76 Z" fill="#1B1B21" stroke="#3F3F46" stroke-width="2"/>
+                        <path d="M136 42 C148 56, 172 56, 184 42" fill="none" stroke="${accent}" stroke-width="3"/>
+                        <!-- Ergonomic Mesh Panels -->
+                        <path d="M112 98 L128 130 L112 175 Z" fill="${accent}" fill-opacity="0.85"/>
+                        <path d="M208 98 L192 130 L208 175 Z" fill="${accent}" fill-opacity="0.85"/>
+                        <circle cx="182" cy="82" r="7" fill="${accent}"/>
+                        <line x1="132" y1="82" x2="165" y2="82" stroke="#71717A" stroke-width="3" stroke-linecap="round"/>
+                    </svg>`,
+                joggers: `
+                    <svg viewBox="0 0 320 220" class="w-full h-full product-card-img" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="g-${item.id}" cx="50%" cy="50%" r="55%">
+                                <stop offset="0%" stop-color="${accent}" stop-opacity="0.2"/>
+                                <stop offset="100%" stop-color="#121216" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+                        <rect width="320" height="220" fill="url(#g-${item.id})"/>
+                        <!-- Tapered Joggers -->
+                        <path d="M116 32 L204 32 L216 186 L182 186 L160 96 L138 186 L104 186 Z" fill="#1B1B21" stroke="#3F3F46" stroke-width="2"/>
+                        <rect x="116" y="32" width="88" height="12" fill="${accent}"/>
+                        <!-- Side Reflective Stripes -->
+                        <line x1="112" y1="54" x2="106" y2="178" stroke="${accent}" stroke-width="3.5" stroke-dasharray="14 6"/>
+                        <line x1="208" y1="54" x2="214" y2="178" stroke="${accent}" stroke-width="3.5" stroke-dasharray="14 6"/>
+                    </svg>`,
+                bag: `
+                    <svg viewBox="0 0 320 220" class="w-full h-full product-card-img" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="g-${item.id}" cx="50%" cy="50%" r="55%">
+                                <stop offset="0%" stop-color="${accent}" stop-opacity="0.22"/>
+                                <stop offset="100%" stop-color="#121216" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+                        <rect width="320" height="220" fill="url(#g-${item.id})"/>
+                        <!-- Duffel / Tactical Gym Bag -->
+                        <path d="M118 76 C118 46, 202 46, 202 76" fill="none" stroke="${accent}" stroke-width="5"/>
+                        <rect x="74" y="76" width="172" height="96" rx="22" fill="#1B1B21" stroke="#3F3F46" stroke-width="2"/>
+                        <rect x="104" y="96" width="112" height="54" rx="10" fill="#131317" stroke="${accent}" stroke-width="2"/>
+                        <line x1="74" y1="124" x2="246" y2="124" stroke="${accent}" stroke-width="3"/>
+                        <circle cx="160" cy="124" r="8" fill="${accent}"/>
+                    </svg>`,
+                accessory: `
+                    <svg viewBox="0 0 320 220" class="w-full h-full product-card-img" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="g-${item.id}" cx="50%" cy="50%" r="55%">
+                                <stop offset="0%" stop-color="${accent}" stop-opacity="0.24"/>
+                                <stop offset="100%" stop-color="#121216" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+                        <rect width="320" height="220" fill="url(#g-${item.id})"/>
+                        <!-- Performance Bottle / Smart Gear -->
+                        <rect x="134" y="34" width="52" height="18" rx="6" fill="${accent}"/>
+                        <rect x="122" y="54" width="76" height="132" rx="18" fill="#1C1C22" stroke="#3F3F46" stroke-width="2"/>
+                        <rect x="122" y="96" width="76" height="36" fill="${accent}" fill-opacity="0.9"/>
+                        <text x="160" y="119" text-anchor="middle" fill="#09090B" font-family="JetBrains Mono, monospace" font-weight="800" font-size="13">SK-PRO</text>
+                    </svg>`
+            };
+
+            return templates[item.visualType] || templates.sneaker;
+        }
+
+        /**
+         * 2. CURATED 16-ITEM INVENTORY FOR SPORTKIYIMLAR.UZ
+         * Diverse categories, authentic Uzbek pricing (UZS), sizes, colorways, and technical specs.
+         */
+        const PRODUCTS = [
+            {
+                id: 1,
+                sku: "SK-VPR-90",
+                name: "AeroVolt Carbon Pro X1",
+                brand: "Velocity Lab",
+                category: "Running",
+                categoryUz: "Yugurish",
+                price: 1290000,
+                oldPrice: 1550000,
+                badge: "HIT SOTUV",
+                visualType: "sneaker",
+                sizes: ["40", "41", "42", "43", "44"],
+                colors: [
+                    { name: "Volt Lime", hex: "#CCFF00" },
+                    { name: "Hyper Orange", hex: "#FF4D00" },
+                    { name: "Cyber Cyan", hex: "#00E5FF" }
+                ],
+                desc: "Uglerod tolali (Carbon Plate) taglikka ega marafon va tezkor yugurish krossovkasi. Yengil nafas oluvchi to'rli ustki qism."
+            },
+            {
+                id: 2,
+                sku: "SK-TFH-02",
+                name: "Obsidian Tech-Fleece Xudi",
+                brand: "SK Athletics",
+                category: "Streetwear",
+                categoryUz: "Streetwear",
+                price: 540000,
+                oldPrice: 680000,
+                badge: "YANGI",
+                visualType: "hoodie",
+                sizes: ["S", "M", "L", "XL"],
+                colors: [
+                    { name: "Volt Neon", hex: "#CCFF00" },
+                    { name: "Stealth Silver", hex: "#A1A1AA" }
+                ],
+                desc: "Issiqlikni saqlovchi uch qavatli Tech-Fleece mato. Kundalik shahar uslubi va ochiq havodagi mashg'ulotlar uchun ideal."
+            },
+            {
+                id: 3,
+                sku: "SK-CMP-11",
+                name: "HyperDry Kompressiya Futbolka",
+                brand: "Titan Gear",
+                category: "Training",
+                categoryUz: "Mashg'ulot",
+                price: 260000,
+                oldPrice: null,
+                badge: "TOP",
+                visualType: "tee",
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                colors: [
+                    { name: "Electric Orange", hex: "#FF4D00" },
+                    { name: "Volt Lime", hex: "#CCFF00" },
+                    { name: "Cobalt Blue", hex: "#3B82F6" }
+                ],
+                desc: "Terni soniyalar ichida bug'latuvchi mikro-perforatsiyali mato. Og'ir atletika va krossfit mashg'ulotlari uchun."
+            },
+            {
+                id: 4,
+                sku: "SK-JGR-08",
+                name: "Kinetic Tapered Sport Shim",
+                brand: "SK Athletics",
+                category: "Streetwear",
+                categoryUz: "Streetwear",
+                price: 430000,
+                oldPrice: 510000,
+                badge: "-15%",
+                visualType: "joggers",
+                sizes: ["S", "M", "L", "XL"],
+                colors: [
+                    { name: "Volt Stripe", hex: "#CCFF00" },
+                    { name: "Crimson Red", hex: "#EF4444" }
+                ],
+                desc: "Zamonaviy toraytirilgan bichim, zamokli cho'ntaklar va yorug'lik qaytaruvchi chiziqlar."
+            },
+            {
+                id: 5,
+                sku: "SK-RUN-44",
+                name: "CloudStride Marathon 4",
+                brand: "AeroRun",
+                category: "Running",
+                categoryUz: "Yugurish",
+                price: 980000,
+                oldPrice: null,
+                badge: "YANGI",
+                visualType: "sneaker",
+                sizes: ["39", "40", "41", "42", "43"],
+                colors: [
+                    { name: "Ice Cyan", hex: "#22D3EE" },
+                    { name: "Volt Lime", hex: "#CCFF00" }
+                ],
+                desc: "Uzoq masofalarga yugurishda bo'g'imlarni himoya qiluvchi ikki qavatli amortizatsiya tizimi."
+            },
+            {
+                id: 6,
+                sku: "SK-BAG-19",
+                name: "Tactical Gym Duffel 45L Sumka",
+                brand: "SK Tactical",
+                category: "Accessories",
+                categoryUz: "Aksessuarlar",
+                price: 490000,
+                oldPrice: 590000,
+                badge: "SUV O'TKAZMAS",
+                visualType: "bag",
+                sizes: ["45L (Standart)"],
+                colors: [
+                    { name: "Volt Accent", hex: "#CCFF00" },
+                    { name: "Tactical Orange", hex: "#FF4D00" }
+                ],
+                desc: "Krossovkalar uchun alohida ventilyatsiyali bo'limga ega suv o'tkazmaydigan Cordura sport sumkasi."
+            },
+            {
+                id: 7,
+                sku: "SK-TRN-22",
+                name: "IronGrip Cross-Trainer Pro",
+                brand: "Titan Gear",
+                category: "Training",
+                categoryUz: "Mashg'ulot",
+                price: 890000,
+                oldPrice: 1050000,
+                badge: "ZAL UCHUN",
+                visualType: "sneaker",
+                sizes: ["40", "41", "42", "43", "44", "45"],
+                colors: [
+                    { name: "Magma Orange", hex: "#FF4D00" },
+                    { name: "Volt Lime", hex: "#CCFF00" }
+                ],
+                desc: "Shtanga ko'tarish va funksional mashqlar uchun tekis, barqaror taglik va yon tomonlama mustahkam himoya."
+            },
+            {
+                id: 8,
+                sku: "SK-WND-05",
+                name: "StormShield Yugurish Vetrovkasi",
+                brand: "Velocity Lab",
+                category: "Running",
+                categoryUz: "Yugurish",
+                price: 620000,
+                oldPrice: null,
+                badge: "SHAMOLDAN HIMOYA",
+                visualType: "hoodie",
+                sizes: ["S", "M", "L", "XL"],
+                colors: [
+                    { name: "Solar Yellow", hex: "#EAB308" },
+                    { name: "Volt Lime", hex: "#CCFF00" }
+                ],
+                desc: "Atigi 145 gramm og'irlikdagi ultra-yengil shamol va yomg'irga chidamli yugurish kurtkasi."
+            },
+            {
+                id: 9,
+                sku: "SK-SLV-14",
+                name: "AeroMesh Yengsiz Mashg'ulot Maykasi",
+                brand: "Titan Gear",
+                category: "Training",
+                categoryUz: "Mashg'ulot",
+                price: 210000,
+                oldPrice: 260000,
+                badge: null,
+                visualType: "tee",
+                sizes: ["S", "M", "L", "XL"],
+                colors: [
+                    { name: "Emerald", hex: "#10B981" },
+                    { name: "Volt Lime", hex: "#CCFF00" }
+                ],
+                desc: "Yuqori intensivlikdagi kardio va zal mashg'ulotlari uchun maksimal havo almashinuvi."
+            },
+            {
+                id: 10,
+                sku: "SK-CRG-30",
+                name: "UrbanTech Cargo Sport Shim",
+                brand: "SK Street",
+                category: "Streetwear",
+                categoryUz: "Streetwear",
+                price: 580000,
+                oldPrice: null,
+                badge: "LIMITED",
+                visualType: "joggers",
+                sizes: ["M", "L", "XL"],
+                colors: [
+                    { name: "Volt Acid", hex: "#CCFF00" },
+                    { name: "Electric Purple", hex: "#A855F7" }
+                ],
+                desc: "6 ta funksional cho'ntakli ripstop matodan tikilgan zamonaviy techwear sport shimi."
+            },
+            {
+                id: 11,
+                sku: "SK-HYD-01",
+                name: "ThermoFlask 1L Po'lat Sheyker",
+                brand: "SK Lab",
+                category: "Accessories",
+                categoryUz: "Aksessuarlar",
+                price: 185000,
+                oldPrice: 230000,
+                badge: "BPA-FREE",
+                visualType: "accessory",
+                sizes: ["1000 ml"],
+                colors: [
+                    { name: "Volt Lime", hex: "#CCFF00" },
+                    { name: "Matte Cyan", hex: "#06B6D4" }
+                ],
+                desc: "Ichimlikni 24 soat sovuq holda saqlovchi zanglamaydigan po'latdan yasalgan sport termosi."
+            },
+            {
+                id: 12,
+                sku: "SK-TRL-77",
+                name: "TerraGrip Trail Krossovkasi",
+                brand: "AeroRun",
+                category: "Running",
+                categoryUz: "Yugurish",
+                price: 1120000,
+                oldPrice: 1300000,
+                badge: "TOG' & YUGURISH",
+                visualType: "sneaker",
+                sizes: ["40", "41", "42", "43", "44"],
+                colors: [
+                    { name: "Sunset Orange", hex: "#FF4D00" },
+                    { name: "Forest Lime", hex: "#84CC16" }
+                ],
+                desc: "Chimyon va tog'li yo'llarda sirpanmaydigan chuqur protektorli va suv o'tkazmas membranali krossovka."
+            },
+            {
+                id: 13,
+                sku: "SK-OVR-16",
+                name: "Heavyweight Boxy Sport Futbolka",
+                brand: "SK Street",
+                category: "Streetwear",
+                categoryUz: "Streetwear",
+                price: 290000,
+                oldPrice: null,
+                badge: "OVERSIZE",
+                visualType: "tee",
+                sizes: ["S", "M", "L", "XL"],
+                colors: [
+                    { name: "Volt Print", hex: "#CCFF00" },
+                    { name: "Pearl White", hex: "#F4F4F5" }
+                ],
+                desc: "280 GSM zichlikdagi 100% organik paxtadan tikilgan erkin (oversize) bichimdagi premium futbolka."
+            },
+            {
+                id: 14,
+                sku: "SK-SHRT-09",
+                name: "FlexPro 2-in-1 Yugurish Shortigi",
+                brand: "Velocity Lab",
+                category: "Training",
+                categoryUz: "Mashg'ulot",
+                price: 340000,
+                oldPrice: 400000,
+                badge: "2-IN-1",
+                visualType: "joggers",
+                sizes: ["S", "M", "L", "XL"],
+                colors: [
+                    { name: "Volt Trim", hex: "#CCFF00" },
+                    { name: "Sky Blue", hex: "#38BDF8" }
+                ],
+                desc: "Ichki kompressiyali tayts va telefon uchun maxsus cho'ntakka ega yengil mashg'ulot shortigi."
+            },
+            {
+                id: 15,
+                sku: "SK-PCK-04",
+                name: "AeroBelt Yugurish Sumkachasi",
+                brand: "Velocity Lab",
+                category: "Accessories",
+                categoryUz: "Aksessuarlar",
+                price: 165000,
+                oldPrice: null,
+                badge: null,
+                visualType: "bag",
+                sizes: ["Universal"],
+                colors: [
+                    { name: "Volt Neon", hex: "#CCFF00" },
+                    { name: "Coral Red", hex: "#F43F5E" }
+                ],
+                desc: "Yugurish paytida sakramaydigan elastik bel sumkasi. Barcha smartfonlar sig'adi."
+            },
+            {
+                id: 16,
+                sku: "SK-ZIP-88",
+                name: "Quarter-Zip Termo Sviter",
+                brand: "SK Athletics",
+                category: "Training",
+                categoryUz: "Mashg'ulot",
+                price: 470000,
+                oldPrice: 550000,
+                badge: "BESTSELLER",
+                visualType: "hoodie",
+                sizes: ["S", "M", "L", "XL"],
+                colors: [
+                    { name: "Volt Zip", hex: "#CCFF00" },
+                    { name: "Electric Blue", hex: "#3B82F6" }
+                ],
+                desc: "Salqin ob-havoda isinish mashqlari uchun yarim zamokli elastik mikro-flis sviter."
+            }
+        ];
+
+        /**
+         * 3. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+         */
+        let state = {
+            category: 'All',
+            search: '',
+            sort: 'featured',
+            cart: JSON.parse(localStorage.getItem('sportkiyimlar_cart_v1')) || [],
+            cardSelections: {} // Tracks selected size & color per product card
+        };
+
+        // Initialize default size & color selections for every product
+        PRODUCTS.forEach(p => {
+            state.cardSelections[p.id] = {
+                size: p.sizes[Math.min(1, p.sizes.length - 1)], // Default M or 41
+                colorIndex: 0
+            };
+        });
+
+        const FREE_SHIPPING_THRESHOLD = 500000; // 500,000 so'm
+        const TASHKENT_DELIVERY_FEE = 30000;
+        const REGION_DELIVERY_FEE = 45000;
+
+        function formatUZS(amount) {
+            return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
+        }
+
+        function saveCart() {
+            localStorage.setItem('sportkiyimlar_cart_v1', JSON.stringify(state.cart));
+            updateCartUI();
+        }
+
+        /**
+         * 4. RENDER PRODUCT GRID WITH INTERACTIVE SIZE & COLOR SWATCHES
+         */
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            const emptyState = document.getElementById('emptyState');
+            const resultsCount = document.getElementById('resultsCount');
+
+            let filtered = PRODUCTS.filter(p => {
+                const matchCat = state.category === 'All' || p.category === state.category;
+                const q = state.search.trim().toLowerCase();
+                const matchSearch = !q || 
+                    p.name.toLowerCase().includes(q) || 
+                    p.brand.toLowerCase().includes(q) || 
+                    p.categoryUz.toLowerCase().includes(q) ||
+                    p.sku.toLowerCase().includes(q);
+                return matchCat && matchSearch;
+            });
+
+            if (state.sort === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+            if (state.sort === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+            if (state.sort === 'newest') filtered.sort((a, b) => b.id - a.id);
+
+            resultsCount.textContent = `${filtered.length} ta mahsulot`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(product => {
+                const sel = state.cardSelections[product.id];
+                const activeColor = product.colors[sel.colorIndex];
+
+                return `
+                <article class="group bg-cardDark border border-borderDark hover:border-volt/60 rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-xl">
+                    <div>
+                        <!-- Top Visual Container -->
+                        <div class="relative h-56 bg-slateDark border-b border-borderDark/70 overflow-hidden cursor-pointer" onclick="openQuickView(${product.id})">
+                            <div id="visual-card-${product.id}" class="w-full h-full">
+                                ${generateProductVisualSVG(product, activeColor.hex)}
+                            </div>
+
+                            <!-- Badges -->
+                            <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                                ${product.badge ? `<span class="px-2.5 py-1 rounded-lg bg-volt text-obsidian font-mono text-[10px] font-extrabold tracking-wider uppercase">${product.badge}</span>` : ''}
+                                <span class="px-2.5 py-1 rounded-lg bg-obsidian/80 backdrop-blur-md text-zinc-300 border border-borderDark font-mono text-[10px] uppercase">${product.categoryUz}</span>
+                            </div>
+
+                            <!-- Quick View Eye Button -->
+                            <button 
+                                onclick="event.stopPropagation(); openQuickView(${product.id})"
+                                title="Tezkor ko'rish"
+                                class="absolute top-3 right-3 w-9 h-9 rounded-xl bg-obsidian/85 hover:bg-volt text-zinc-200 hover:text-obsidian border border-borderDark flex items-center justify-center transition-colors"
+                            >
+                                <i class="ph-bold ph-eye text-base"></i>
+                            </button>
+                        </div>
+
+                        <!-- Card Content -->
+                        <div class="p-4 sm:p-5 space-y-3">
+                            <div class="flex items-center justify-between text-[11px] font-mono text-zinc-400">
+                                <span>${product.brand}</span>
+                                <span>${product.sku}</span>
+                            </div>
+
+                            <h3 onclick="openQuickView(${product.id})" class="font-display font-bold text-base sm:text-lg text-white group-hover:text-volt transition-colors cursor-pointer line-clamp-1">
+                                ${product.name}
+                            </h3>
+
+                            <!-- Interactive Color Swatches -->
+                            <div class="flex items-center justify-between pt-1">
+                                <div class="flex items-center gap-1.5">
+                                    ${product.colors.map((c, idx) => `
+                                        <button 
+                                            onclick="selectCardColor(${product.id}, ${idx})"
+                                            title="${c.name}"
+                                            class="w-5 h-5 rounded-full border-2 transition-transform ${sel.colorIndex === idx ? 'border-white scale-110' : 'border-transparent opacity-70 hover:opacity-100'}"
+                                            style="background-color: ${c.hex};"
+                                        ></button>
+                                    `).join('')}
+                                </div>
+                                <span class="text-[11px] font-mono text-zinc-400">${activeColor.name}</span>
+                            </div>
+
+                            <!-- Interactive Size Selector Pills -->
+                            <div class="flex flex-wrap gap-1.5 pt-1">
+                                ${product.sizes.map(sz => `
+                                    <button 
+                                        onclick="selectCardSize(${product.id}, '${sz}')"
+                                        class="px-2 py-1 rounded-lg font-mono text-[11px] font-bold border transition-all ${sel.size === sz ? 'bg-volt text-obsidian border-volt' : 'bg-obsidian text-zinc-400 border-borderDark hover:border-zinc-500 hover:text-white'}"
+                                    >
+                                        ${sz}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Price & Add to Cart Footer -->
+                    <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-borderDark/60 flex items-center justify-between gap-2">
+                        <div>
+                            ${product.oldPrice ? `<div class="font-mono text-[11px] text-zinc-500 line-through">${formatUZS(product.oldPrice)}</div>` : ''}
+                            <div class="font-mono font-extrabold text-base text-white">${formatUZS(product.price)}</div>
+                        </div>
+
+                        <button 
+                            onclick="addToCartFromCard(${product.id})"
+                            class="bg-zinc-800 hover:bg-volt text-white hover:text-obsidian font-display font-bold text-xs px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition-all active:scale-95 border border-borderDark hover:border-volt"
+                        >
+                            <i class="ph-bold ph-shopping-bag-open text-base"></i>
+                            <span>Qo'shish</span>
+                        </button>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        function selectCardColor(productId, colorIdx) {
+            state.cardSelections[productId].colorIndex = colorIdx;
+            renderProducts();
+        }
+
+        function selectCardSize(productId, size) {
+            state.cardSelections[productId].size = size;
+            renderProducts();
+        }
+
+        /**
+         * 5. SHOPPING CART OPERATIONS
+         */
+        function addToCart(productId, size, colorName, colorHex, qty = 1) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const key = `${productId}-${size}-${colorName}`;
+            const existing = state.cart.find(item => item.key === key);
+
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                state.cart.push({
+                    key,
+                    id: product.id,
+                    sku: product.sku,
+                    name: product.name,
+                    price: product.price,
+                    size,
+                    colorName,
+                    colorHex,
+                    visualType: product.visualType,
+                    brand: product.brand,
+                    qty
+                });
+            }
+
+            saveCart();
+            showToast(`${product.name} (${size}) savatga qo'shildi!`);
+        }
+
+        function addToCartFromCard(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            const sel = state.cardSelections[productId];
+            const colorObj = product.colors[sel.colorIndex];
+            addToCart(productId, sel.size, colorObj.name, colorObj.hex, 1);
+        }
+
+        function quickAddById(productId) {
+            addToCartFromCard(productId);
+            toggleCartDrawer(true);
+        }
+
+        function updateCartQty(key, delta) {
+            const idx = state.cart.findIndex(i => i.key === key);
+            if (idx === -1) return;
+
+            state.cart[idx].qty += delta;
+            if (state.cart[idx].qty <= 0) {
+                state.cart.splice(idx, 1);
+            }
+            saveCart();
+        }
+
+        function removeFromCart(key) {
+            state.cart = state.cart.filter(i => i.key !== key);
+            saveCart();
+        }
+
+        function getCartTotals() {
+            const count = state.cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const isFreeShipping = subtotal >= FREE_SHIPPING_THRESHOLD || subtotal === 0;
+            const shipping = subtotal === 0 ? 0 : (isFreeShipping ? 0 : TASHKENT_DELIVERY_FEE);
+            const total = subtotal + shipping;
+            return { count, subtotal, shipping, total, isFreeShipping };
+        }
+
+        function updateCartUI() {
+            const { count, subtotal, shipping, total, isFreeShipping } = getCartTotals();
+
+            document.getElementById('headerCartCount').textContent = count;
+            document.getElementById('drawerCartCount').textContent = `${count} dona`;
+
+            // Update Free Shipping Progress Bar
+            const pct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
+            document.getElementById('shippingProgressBar').style.width = `${pct}%`;
+            document.getElementById('shippingProgressPct').textContent = `${pct}%`;
+
+            const progressText = document.getElementById('shippingProgressText');
+            if (subtotal >= FREE_SHIPPING_THRESHOLD) {
+                progressText.innerHTML = `<span class="text-volt font-bold">🎉 Tabriklaymiz! Toshkent bo'ylab yetkazib berish BEPUL!</span>`;
+            } else {
+                const rem = FREE_SHIPPING_THRESHOLD - subtotal;
+                progressText.innerHTML = `Bepul yetkazib berishgacha: <strong class="text-volt font-mono">${formatUZS(rem)}</strong>`;
+            }
+
+            // Render Cart Items
+            const listEl = document.getElementById('cartItemsList');
+            const checkoutBtn = document.getElementById('proceedCheckoutBtn');
+
+            if (state.cart.length === 0) {
+                checkoutBtn.disabled = true;
+                listEl.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 rounded-2xl bg-cardDark border border-borderDark flex items-center justify-center text-zinc-500 text-3xl mb-3">
+                            <i class="ph ph-shopping-bag"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-white text-base">Savatchangiz bo'sh</h4>
+                        <p class="text-xs text-zinc-400 max-w-xs mt-1 mb-5">Katalogdan o'zingizga yoqqan sport kiyimi yoki krossovkani tanlang.</p>
+                        <button onclick="toggleCartDrawer(false)" class="bg-volt text-obsidian font-display font-bold text-xs px-5 py-2.5 rounded-xl">
+                            Katalogga o'tish
+                        </button>
+                    </div>
+                `;
+            } else {
+                checkoutBtn.disabled = false;
+                listEl.innerHTML = state.cart.map(item => `
+                    <div class="bg-cardDark border border-borderDark rounded-2xl p-3.5 flex gap-3.5 items-center">
+                        <div class="w-20 h-20 rounded-xl bg-obsidian border border-borderDark shrink-0 overflow-hidden">
+                            ${generateProductVisualSVG(item, item.colorHex)}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between gap-2">
+                                <h4 class="font-display font-bold text-sm text-white truncate">${item.name}</h4>
+                                <button onclick="removeFromCart('${item.key}')" class="text-zinc-500 hover:text-electricOrange transition-colors">
+                                    <i class="ph ph-trash text-base"></i>
+                                </button>
+                            </div>
+                            <div class="flex items-center gap-2 mt-1 text-[11px] font-mono text-zinc-400">
+                                <span class="px-1.5 py-0.5 rounded bg-obsidian border border-borderDark text-zinc-200">O'lcham: ${item.size}</span>
+                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:${item.colorHex}"></span>${item.colorName}</span>
+                            </div>
+                            <div class="flex items-center justify-between mt-3">
+                                <span class="font-mono font-bold text-sm text-volt">${formatUZS(item.price * item.qty)}</span>
+                                <div class="flex items-center bg-obsidian border border-borderDark rounded-lg overflow-hidden">
+                                    <button onclick="updateCartQty('${item.key}', -1)" class="px-2.5 py-1 text-zinc-400 hover:text-white font-mono font-bold">-</button>
+                                    <span class="px-2.5 py-1 font-mono text-xs font-bold text-white">${item.qty}</span>
+                                    <button onclick="updateCartQty('${item.key}', 1)" class="px-2.5 py-1 text-zinc-400 hover:text-volt font-mono font-bold">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            document.getElementById('cartSubtotal').textContent = formatUZS(subtotal);
+            document.getElementById('cartShippingFee').textContent = isFreeShipping ? 'Bepul (0 so\'m)' : formatUZS(shipping);
+            document.getElementById('cartTotal').textContent = formatUZS(total);
+        }
+
+        function toggleCartDrawer(open) {
+            const backdrop = document.getElementById('cartBackdrop');
+            const drawer = document.getElementById('cartDrawer');
+
+            if (open) {
+                backdrop.classList.remove('hidden');
+                setTimeout(() => backdrop.classList.remove('opacity-0'), 10);
+                drawer.classList.remove('translate-x-full');
+            } else {
+                backdrop.classList.add('opacity-0');
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => backdrop.classList.add('hidden'), 300);
+            }
+        }
+
+        /**
+         * 6. QUICK VIEW MODAL
+         */
+        let qvState = { productId: null, size: null, colorIdx: 0 };
+
+        function openQuickView(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const currentSel = state.cardSelections[productId];
+            qvState = { productId, size: currentSel.size, colorIdx: currentSel.colorIndex };
+            renderQuickViewModal();
+
+            const modal = document.getElementById('quickViewModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function renderQuickViewModal() {
+            const product = PRODUCTS.find(p => p.id === qvState.productId);
+            const activeColor = product.colors[qvState.colorIdx];
+
+            document.getElementById('quickViewContent').innerHTML = `
+                <div class="bg-slateDark p-6 flex items-center justify-center border-b md:border-b-0 md:border-r border-borderDark min-h-[280px]">
+                    ${generateProductVisualSVG(product, activeColor.hex)}
+                </div>
+                <div class="p-6 sm:p-7 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded bg-volt text-obsidian font-mono text-[11px] font-extrabold">${product.categoryUz}</span>
+                            <span class="font-mono text-xs text-zinc-400">SKU: ${product.sku}</span>
+                        </div>
+                        <h3 class="font-display font-extrabold text-2xl text-white">${product.name}</h3>
+                        <div class="flex items-baseline gap-3">
+                            <span class="font-mono font-extrabold text-2xl text-volt">${formatUZS(product.price)}</span>
+                            ${product.oldPrice ? `<span class="font-mono text-sm text-zinc-500 line-through">${formatUZS(product.oldPrice)}</span>` : ''}
+                        </div>
+                        <p class="text-sm text-zinc-300 leading-relaxed">${product.desc}</p>
+
+                        <!-- Color Picker -->
+                        <div class="pt-2">
+                            <span class="block text-xs font-mono text-zinc-400 uppercase mb-2">Rang: <strong class="text-white">${activeColor.name}</strong></span>
+                            <div class="flex gap-2">
+                                ${product.colors.map((c, idx) => `
+                                    <button onclick="qvState.colorIdx=${idx}; renderQuickViewModal();" class="w-7 h-7 rounded-full border-2 ${qvState.colorIdx === idx ? 'border-white scale-110' : 'border-transparent opacity-70'}" style="background:${c.hex}"></button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Size Picker -->
+                        <div class="pt-1">
+                            <span class="block text-xs font-mono text-zinc-400 uppercase mb-2">O'lchamni tanlang:</span>
+                            <div class="flex flex-wrap gap-2">
+                                ${product.sizes.map(sz => `
+                                    <button onclick="qvState.size='${sz}'; renderQuickViewModal();" class="px-3.5 py-2 rounded-xl font-mono text-xs font-bold border ${qvState.size === sz ? 'bg-volt text-obsidian border-volt' : 'bg-obsidian text-zinc-300 border-borderDark hover:border-zinc-500'}">${sz}</button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="addToCart(${product.id}, '${qvState.size}', '${activeColor.name}', '${activeColor.hex}', 1); closeQuickView(); toggleCartDrawer(true);" class="w-full bg-volt hover:bg-voltHover text-obsidian font-display font-extrabold py-3.5 rounded-xl flex items-center justify-center gap-2 transition-transform active:scale-95">
+                        <i class="ph-bold ph-shopping-bag text-lg"></i>
+                        <span>SAVATGA QO'SHISH</span>
+                    </button>
+                </div>
+            `;
+        }
+
+        function closeQuickView() {
+            const modal = document.getElementById('quickViewModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /**
+         * 7. CHECKOUT & ORDER CONFIRMATION MODULE + BACKEND API HOOK
+         */
+        let lastConfirmedOrderPayload = null;
+
+        function openCheckoutModal() {
+            if (state.cart.length === 0) return;
+            toggleCartDrawer(false);
+
+            document.getElementById('checkoutFormStep').classList.remove('hidden');
+            document.getElementById('orderConfirmationStep').classList.add('hidden');
+            document.getElementById('checkoutModalTitle').textContent = 'Buyurtmani rasmiylashtirish';
+
+            updateCheckoutTotals();
+
+            const modal = document.getElementById('checkoutModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkoutModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function updateCheckoutTotals() {
+            const { subtotal } = getCartTotals();
+            const region = document.getElementById('custRegion').value;
+            const isTashkentCity = region === 'Toshkent shahri';
+
+            let deliveryFee = 0;
+            if (subtotal < FREE_SHIPPING_THRESHOLD) {
+                deliveryFee = isTashkentCity ? TASHKENT_DELIVERY_FEE : REGION_DELIVERY_FEE;
+            }
+            const grandTotal = subtotal + deliveryFee;
+
+            document.getElementById('chkSubtotal').textContent = formatUZS(subtotal);
+            document.getElementById('chkDelivery').textContent = deliveryFee === 0 ? 'Bepul (0 so\'m)' : formatUZS(deliveryFee);
+            document.getElementById('chkTotal').textContent = formatUZS(grandTotal);
+
+            document.getElementById('checkoutSummaryItems').innerHTML = state.cart.map(item => `
+                <div class="flex items-center justify-between gap-2 bg-obsidian border border-borderDark rounded-xl p-2.5 text-xs">
+                    <div class="min-w-0">
+                        <div class="font-bold text-white truncate">${item.name}</div>
+                        <div class="font-mono text-[11px] text-zinc-400">${item.size} • ${item.colorName} × ${item.qty}</div>
+                    </div>
+                    <span class="font-mono font-bold text-volt shrink-0">${formatUZS(item.price * item.qty)}</span>
+                </div>
+            `).join('');
+
+            return { subtotal, deliveryFee, grandTotal };
+        }
+
+        // Uzbekistan Phone Input Auto-Formatter (+998 XX XXX XX XX)
+        document.getElementById('custPhone').addEventListener('input', function(e) {
+            let digits = e.target.value.replace(/\D/g, '');
+            if (!digits.startsWith('998')) {
+                digits = '998' + digits.replace(/^998/, '');
+            }
+            digits = digits.substring(0, 12);
+
+            let formatted = '+998';
+            if (digits.length > 3) formatted += ' ' + digits.substring(3, 5);
+            if (digits.length > 5) formatted += ' ' + digits.substring(5, 8);
+            if (digits.length > 8) formatted += ' ' + digits.substring(8, 10);
+            if (digits.length > 10) formatted += ' ' + digits.substring(10, 12);
+            e.target.value = formatted;
+        });
+
+        async function handleOrderSubmit(e) {
+            e.preventDefault();
+            const errBox = document.getElementById('formErrorMsg');
+            errBox.classList.add('hidden');
+
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const region = document.getElementById('custRegion').value;
+            const address = document.getElementById('custAddress').value.trim();
+            const note = document.getElementById('custNote').value.trim();
+            const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+
+            const rawDigits = phone.replace(/\D/g, '');
+            if (rawDigits.length < 12) {
+                errBox.textContent = "Iltimos, to'liq O'zbekiston telefon raqamini kiriting (+998 XX XXX XX XX).";
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            const { subtotal, deliveryFee, grandTotal } = updateCheckoutTotals();
+            const orderId = `SK-${Math.floor(1000 + Math.random() * 9000)}`;
+            const now = new Date();
+
+            // Clean structured payload ready for your backend API
+            const orderPayload = {
+                order_id: orderId,
+                store: "Sportkiyimlar.uz",
+                created_at: now.toISOString(),
+                customer: {
+                    full_name: name,
+                    phone: phone,
+                    region: region,
+                    address: address,
+                    note: note || null
+                },
+                payment_method: paymentMethod,
+                currency: "UZS",
+                pricing: {
+                    subtotal: subtotal,
+                    delivery_fee: deliveryFee,
+                    total: grandTotal
+                },
+                items: state.cart.map(item => ({
+                    product_id: item.id,
+                    sku: item.sku,
+                    name: item.name,
+                    size: item.size,
+                    color: item.colorName,
+                    unit_price: item.price,
+                    quantity: item.qty,
+                    line_total: item.price * item.qty
+                }))
+            };
+
+            lastConfirmedOrderPayload = orderPayload;
+
+            // Trigger developer backend integration hook if defined
+            if (typeof window.onSportkiyimlarOrderSubmit === 'function') {
+                try {
+                    await window.onSportkiyimlarOrderSubmit(orderPayload);
+                } catch (apiErr) {
+                    console.warn("Backend hook warning:", apiErr);
+                }
+            }
+
+            // Populate Order Confirmation Receipt UI
+            document.getElementById('checkoutModalTitle').textContent = `Buyurtma #${orderId} tasdiqlandi`;
+            document.getElementById('confCustName').textContent = name;
+            document.getElementById('confOrderId').textContent = `#${orderId}`;
+            document.getElementById('confPhone').textContent = phone;
+            document.getElementById('confTimestamp').textContent = now.toLocaleString('uz-UZ');
+            document.getElementById('confFullAddress').textContent = `${region}, ${address}`;
+            document.getElementById('confPayment').textContent = paymentMethod;
+            document.getElementById('confEta').textContent = region === 'Toshkent shahri' ? 'Bugun, 2 soat ichida (Yandex Express)' : '1-3 ish kuni (BTS / Fargo)';
+            document.getElementById('confGrandTotal').textContent = formatUZS(grandTotal);
+
+            document.getElementById('confItemsList').innerHTML = orderPayload.items.map(i => `
+                <div class="flex justify-between">
+                    <span>${i.name} [${i.size}, ${i.color}] × ${i.quantity}</span>
+                    <span>${formatUZS(i.line_total)}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('confJsonPayload').textContent = JSON.stringify(orderPayload, null, 2);
+
+            // Switch to Step 2
+            document.getElementById('checkoutFormStep').classList.add('hidden');
+            document.getElementById('orderConfirmationStep').classList.remove('hidden');
+
+            // Clear cart
+            state.cart = [];
+            saveCart();
+        }
+
+        function finishAndResetAfterOrder() {
+            closeCheckoutModal();
+            showToast("Buyurtmangiz uchun rahmat! Tez orada bog'lanamiz.");
+        }
+
+        function copyOrderJson() {
+            if (!lastConfirmedOrderPayload) return;
+            const text = JSON.stringify(lastConfirmedOrderPayload, null, 2);
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            const label = document.getElementById('copyJsonText');
+            label.textContent = 'Nusxalandi!';
+            setTimeout(() => label.textContent = 'Nusxalash', 2000);
+        }
+
+        /**
+         * 8. FILTERS, SEARCH, TOASTS & DEVELOPER HOOK SETUP
+         */
+        function filterByCategory(cat) {
+            state.category = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.classList.add('bg-volt', 'text-obsidian', 'font-bold');
+                    btn.classList.remove('bg-cardDark', 'text-zinc-300', 'border', 'border-borderDark');
+                } else {
+                    btn.classList.remove('bg-volt', 'text-obsidian', 'font-bold');
+                    btn.classList.add('bg-cardDark', 'text-zinc-300', 'border', 'border-borderDark');
+                }
+            });
+            renderProducts();
+            document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetFilters() {
+            state.category = 'All';
+            state.search = '';
+            document.getElementById('searchInputDesktop').value = '';
+            document.getElementById('searchInputMobile').value = '';
+            filterByCategory('All');
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'pointer-events-auto bg-cardDark border border-volt text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium transform translate-y-4 opacity-0 transition-all duration-300';
+            toast.innerHTML = `
+                <span class="w-6 h-6 rounded-lg bg-volt text-obsidian flex items-center justify-center shrink-0">
+                    <i class="ph-bold ph-check"></i>
+                </span>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        function openDevHookModal() {
+            const m = document.getElementById('devHookModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeDevHookModal() {
+            const m = document.getElementById('devHookModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        /**
+         * DEFAULT BACKEND API HOOK FOR DEVELOPER INTEGRATION
+         * Replace or override window.onSportkiyimlarOrderSubmit with your own fetch() call.
+         */
+        window.onSportkiyimlarOrderSubmit = async function(orderPayload) {
+            console.log("%c[Sportkiyimlar.uz API Hook] Order Ready for Backend:", "color: #CCFF00; font-weight: bold;", orderPayload);
+            // Example:
+            // return await fetch('/api/orders', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(orderPayload) });
+            return { ok: true, received: orderPayload.order_id };
+        };
+
+        // Event Listeners Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            // Render Hero Spotlight Visual
+            document.getElementById('heroShowcaseVisual').innerHTML = generateProductVisualSVG(PRODUCTS[0], '#CCFF00');
+
+            // Category buttons
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.addEventListener('click', () => filterByCategory(btn.dataset.cat));
+            });
+
+            // Search inputs
+            ['searchInputDesktop', 'searchInputMobile'].forEach(id => {
+                document.getElementById(id).addEventListener('input', (e) => {
+                    state.search = e.target.value;
+                    document.getElementById('searchInputDesktop').value = state.search;
+                    document.getElementById('searchInputMobile').value = state.search;
+                    renderProducts();
+                });
+            });
+
+            // Sort dropdown
+            document.getElementById('sortSelect').addEventListener('change', (e) => {
+                state.sort = e.target.value;
+                renderProducts();
+            });
+
+            renderProducts();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
