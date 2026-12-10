@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="uz" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UZMARKET — Zamonaviy Onlayn Do'kon</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for clean look */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(156, 163, 175, 0.5);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(107, 114, 128, 0.8);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-brand-500 selection:text-white flex flex-col min-h-screen">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+                
+                <!-- Store Logo -->
+                <a href="#" onclick="resetFilters(event)" class="flex items-center gap-2.5 shrink-0 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-violet-500 flex items-center justify-center text-white shadow-lg shadow-brand-500/30 group-hover:scale-105 transition-transform">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-700 dark:from-white dark:to-slate-300">UZMARKET</span>
+                        <span class="hidden sm:block text-[10px] font-medium text-brand-600 dark:text-brand-400 uppercase tracking-widest -mt-1">Onlayn Do'kon</span>
+                    </div>
+                </a>
+
+                <!-- Search Bar (Desktop & Tablet) -->
+                <div class="hidden md:flex flex-1 max-w-xl mx-4">
+                    <div class="relative w-full group">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-brand-600 transition-colors">
+                            <i data-lucide="search" class="w-4 h-4"></i>
+                        </div>
+                        <input 
+                            type="text" 
+                            id="search-input-desktop" 
+                            placeholder="Mahsulotlarni izlash (masalan: krossovka, soat, kurtka)..." 
+                            class="w-full pl-10 pr-10 py-2.5 bg-slate-100 dark:bg-slate-800/80 border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slate-900 rounded-xl text-sm outline-none transition-all placeholder:text-slate-400"
+                        >
+                        <button id="clear-search-desktop" onclick="clearSearch()" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Actions: Theme Toggle & Cart -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Dark/Light Mode Toggle -->
+                    <button 
+                        onclick="toggleTheme()" 
+                        aria-label="Mavzuni o'zgartirish"
+                        class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors"
+                        title="Tungi / Kunduzgi rejim"
+                    >
+                        <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-amber-400"></i>
+                        <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+                    </button>
+
+                    <!-- Shopping Cart Button -->
+                    <button 
+                        onclick="toggleCartDrawer(true)" 
+                        class="relative flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-medium text-sm shadow-md shadow-brand-600/20 active:scale-95 transition-all"
+                    >
+                        <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Savat</span>
+                        <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold bg-white text-brand-700 rounded-full">
+                            0
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search Bar -->
+            <div class="pb-3 md:hidden">
+                <div class="relative w-full">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                        <i data-lucide="search" class="w-4 h-4"></i>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="search-input-mobile" 
+                        placeholder="Mahsulotlarni izlash..." 
+                        class="w-full pl-10 pr-9 py-2 bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slate-900 rounded-xl text-sm outline-none transition-all"
+                    >
+                    <button id="clear-search-mobile" onclick="clearSearch()" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        <!-- Hero Banner Section -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-brand-900 to-indigo-950 text-white shadow-xl">
+                <!-- Decorative Background Elements -->
+                <div class="absolute -top-24 -right-24 w-96 h-96 bg-brand-500/30 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-violet-600/20 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center p-6 sm:p-10 lg:p-14">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs sm:text-sm font-medium text-amber-300">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            <span>Qishki katta chegirmalar — 40% gacha!</span>
+                        </div>
+                        
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                            Yangi mavsum uchun eng sara <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-purple-200 to-amber-200">uslub va texnika</span>
+                        </h1>
+                        
+                        <p class="text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed">
+                            O‘zbekiston bo‘ylab tezkor yetkazib berish xizmati bilan sifatli kiyim-kechak, poyabzallar va zamonaviy gadjetlarni hamyonbop narxlarda xarid qiling.
+                        </p>
+                        
+                        <div class="pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
+                            <a href="#products-section" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white text-slate-900 hover:bg-slate-100 font-semibold text-sm shadow-lg transition-all active:scale-95">
+                                <span>Xaridni boshlash</span>
+                                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                            </a>
+                            <button onclick="filterByCategory('Elektronika')" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 text-white font-medium text-sm transition-all">
+                                <span>Yangi gadjetlar</span>
+                            </button>
+                        </div>
+
+                        <!-- Trust Badges -->
+                        <div class="pt-4 grid grid-cols-3 gap-4 border-t border-white/10 max-w-lg text-xs text-slate-300">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="truck" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                                <span>1-2 kunda yetkazish</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="shield-check" class="w-4 h-4 text-sky-400 shrink-0"></i>
+                                <span>100% sifat kafolati</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="credit-card" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                                <span>Click / Payme / Naqd</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hero Visual Showcase -->
+                    <div class="lg:col-span-5 hidden sm:flex justify-center">
+                        <div class="relative w-full max-w-sm">
+                            <div class="aspect-[4/3] rounded-2xl overflow-hidden border border-white/15 shadow-2xl bg-slate-800/60 backdrop-blur-sm p-4 flex flex-col justify-between relative group">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80" 
+                                    alt="Sport krossovka" 
+                                    onerror="this.src='https://placehold.co/600x450/312e81/ffffff?text=Yangi+Kolleksiya'"
+                                    class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-500"
+                                >
+                                <div class="absolute bottom-6 left-6 right-6 bg-slate-900/85 backdrop-blur-md border border-white/10 p-3.5 rounded-xl flex items-center justify-between">
+                                    <div>
+                                        <span class="text-[11px] uppercase tracking-wider text-amber-400 font-semibold">Hafta taklifi</span>
+                                        <p class="text-sm font-bold text-white">Nike Air Max Sport</p>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-lg bg-brand-600 text-xs font-bold">-25%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category Filters & Controls -->
+        <section id="products-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold tracking-tight">Katalog va Mahsulotlar</h2>
+                    <p id="results-count" class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Barcha mavjud mahsulotlar ko‘rsatilmoqda</p>
+                </div>
+
+                <!-- Category Pills -->
+                <div id="category-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Grid -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Product cards injected via JS -->
+            </div>
+
+            <!-- Empty State when no search/filter matches -->
+            <div id="empty-state" class="hidden flex-col items-center justify-center py-16 text-center">
+                <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 mb-4">
+                    <i data-lucide="search-x" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-lg font-bold">Hech narsa topilmadi</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mt-1">
+                    So‘rovingiz bo‘yicha mahsulot topilmadi. Boshqa kalit so‘z kiritib ko‘ring yoki filtrlarni tozalang.
+                </p>
+                <button onclick="resetFilters()" class="mt-5 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium transition-colors">
+                    Barcha mahsulotlarni ko‘rish
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Brand Info -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-brand-600 flex items-center justify-center text-white">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-lg font-extrabold tracking-tight">UZMARKET</span>
+                    </div>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                        O‘zbekistonning zamonaviy onlayn savdo platformasi. Sifatli mahsulotlar, qulay to‘lov usullari va eshigingizgacha tezkor yetkazib berish.
+                    </p>
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="#" aria-label="Telegram" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white flex items-center justify-center text-slate-600 dark:text-slate-300 transition-colors">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white flex items-center justify-center text-slate-600 dark:text-slate-300 transition-colors">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white flex items-center justify-center text-slate-600 dark:text-slate-300 transition-colors">
+                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Categories -->
+                <div>
+                    <h4 class="font-bold text-sm uppercase tracking-wider mb-4">Bo‘limlar</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+                        <li><a href="#products-section" onclick="filterByCategory('Kiyimlar')" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Kiyimlar</a></li>
+                        <li><a href="#products-section" onclick="filterByCategory('Poyabzallar')" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Poyabzallar</a></li>
+                        <li><a href="#products-section" onclick="filterByCategory('Aksessuarlar')" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Aksessuarlar</a></li>
+                        <li><a href="#products-section" onclick="filterByCategory('Elektronika')" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Elektronika</a></li>
+                    </ul>
+                </div>
+
+                <!-- Delivery Info -->
+                <div>
+                    <h4 class="font-bold text-sm uppercase tracking-wider mb-4">Yetkazib berish va To‘lov</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+                            <span>Toshkent shahri bo‘ylab 24 soat ichida yetkazib berish</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0 mt-
